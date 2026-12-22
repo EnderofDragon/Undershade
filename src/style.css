@@ -33,6 +33,7 @@ button[aria-pressed='true']:hover { background: #ffdc8a; }
 #empty { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 #empty p { margin: 4px; }
 #empty h1 { margin: 0; font-size: 40px; }
+#empty #version { margin-top: 28px; font-size: 13px; color: #dfe5ea; }
 #empty strong { display: block; margin-top: 28px; font-size: 20px; }
 body.dragging::after { content: ''; position: fixed; inset: 8px; border: 3px dashed #ffd166; border-radius: 10px; pointer-events: none; }
 #error { position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; max-width: min(640px, 92vw); padding: 10px 12px 10px 16px; border-radius: 8px; background: #7d1f1f; }

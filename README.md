@@ -18,8 +18,14 @@ network requests. It works fully offline.
 
 ## Run it
 
-Open `index.html` from a build in a current desktop version of Chrome, Edge,
-Firefox or Safari. It is a single file: nothing to install and no server.
+1. Download `undershade.html` from the
+   [latest release](https://github.com/EnderofDragon/Undershade/releases/latest).
+2. Double-click it. It opens in your browser, with nothing to install.
+3. Drop an STL file onto the page.
+
+It is made for current desktop versions of Chrome, Edge, Firefox and Safari.
+If something goes wrong, please [open an issue](https://github.com/EnderofDragon/Undershade/issues)
+with your browser, its version and the Undershade version shown on the start screen.
 
 ## Build it
 
@@ -27,6 +33,7 @@ Requires [Node.js](https://nodejs.org).
 
     npm install
     npm run build                                    # creates dist/index.html
+    npm run release                                  # creates release/undershade.html
     npm test                                         # parsing and geometry tests
     npx playwright install chromium firefox webkit   # once, before browser tests
     npm run test:browser                             # tests the built file

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { asciiStl, binaryStl, box, sphere } from '../models';
@@ -73,6 +74,11 @@ test('shows binary and ASCII versions identically', async ({ page }) => {
   await page.locator('#file').setInputFiles(file('b.stl', asciiStl(model)));
   await expect(page.locator('#status')).toContainText('b.stl ·');
   expect(await picture(page)).toBe(first);
+});
+
+test('shows its version on the start screen', async ({ page }) => {
+  const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+  await expect(page.locator('#version')).toHaveText(`Version ${version}`);
 });
 
 test('starts with 10% minimum brightness', async ({ page }) => {

@@ -7,6 +7,8 @@ const CSP =
   "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; " +
   "img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'";
 
+const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
+
 // Both licences require their text to accompany every copy, including the built file.
 const licences = () => {
   const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8').trim();
@@ -16,6 +18,7 @@ const licences = () => {
 export default defineConfig({
   plugins: [
     viteSingleFile(),
+    { name: 'version', transformIndexHtml: (html) => html.replace('__VERSION__', version) },
     {
       name: 'offline-csp',
       apply: 'build',
