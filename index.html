@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Undershade · zenithal highlight previewer</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D model view"></canvas>
+    <div id="toolbar">
+      <button id="open" type="button">Open STL…</button>
+      <button id="reset" type="button" disabled>Reset view</button>
+      <button id="gallery-toggle" type="button" aria-pressed="false" disabled>Gallery</button>
+      <button id="save" type="button" disabled>Save PNG</button>
+      <button id="save-pdf" type="button" hidden>Save PDF</button>
+      <span id="status" role="status"></span>
+      <input id="file" type="file" accept=".stl" hidden />
+    </div>
+    <div id="panels" hidden>
+      <section class="panel" aria-label="Light">
+        <h2>Light</h2>
+        <div class="buttons">
+          <button id="preset-above" type="button">Directly above</button>
+          <button id="preset-front" type="button">45° from front</button>
+        </div>
+        <label for="elevation">Elevation</label>
+        <output id="elevation-value" for="elevation"></output>
+        <input id="elevation" type="range" min="0" max="90" step="1" />
+        <label for="azimuth">Direction</label>
+        <output id="azimuth-value" for="azimuth"></output>
+        <input id="azimuth" type="range" min="-180" max="180" step="1" />
+        <p id="above-note">Direction has no effect directly above.</p>
+        <label for="minimum">Minimum brightness</label>
+        <output id="minimum-value" for="minimum"></output>
+        <input id="minimum" type="range" min="0" max="50" step="1" value="10" />
+        <label class="check"><input id="banded" type="checkbox" /> Show as bands</label>
+        <label for="bands">Number of bands</label>
+        <output id="bands-value" for="bands"></output>
+        <input id="bands" type="range" min="2" max="8" step="1" value="3" />
+      </section>
+      <section class="panel" aria-label="Model">
+        <h2>Model</h2>
+        <div class="buttons">
+          <button id="pick-base" type="button" aria-pressed="false">Set base by clicking</button>
+        </div>
+        <div class="buttons">
+          <button id="pick-centre" type="button" aria-pressed="false">Set centre by clicking</button>
+        </div>
+        <div class="buttons">
+          <button id="view-front" type="button">Use current view as front</button>
+        </div>
+        <label for="step">Rotate by</label>
+        <select id="step">
+          <option value="90">90°</option>
+          <option value="15">15°</option>
+          <option value="5">5°</option>
+          <option value="1">1°</option>
+        </select>
+        <div class="buttons grid">
+          <button type="button" data-turn="forward">Tip forward</button>
+          <button type="button" data-turn="back">Tip back</button>
+          <button type="button" data-turn="left">Tip left</button>
+          <button type="button" data-turn="right">Tip right</button>
+          <button type="button" data-turn="spin-left">Turn left</button>
+          <button type="button" data-turn="spin-right">Turn right</button>
+        </div>
+        <p>Or drag the blue arrow to the model’s front.</p>
+        <div class="buttons">
+          <button id="reset-model" type="button">Undo all model changes</button>
+        </div>
+      </section>
+    </div>
+    <div id="gallery" hidden></div>
+    <div id="empty">
+      <h1>Undershade</h1>
+      <p>See where zenithal highlights fall before you prime.</p>
+      <p><strong>Drop an STL file here</strong></p>
+      <p>or choose Open STL. Your file never leaves this computer.</p>
+    </div>
+    <div id="error" role="alert" hidden>
+      <span id="error-text"></span>
+      <button id="error-close" type="button" aria-label="Dismiss error">×</button>
+    </div>
+    <p id="help" hidden>Drag to orbit · Right-drag to pan · Scroll to zoom</p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

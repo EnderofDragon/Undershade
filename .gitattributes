@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Never change line endings inside models.
+*.stl binary
