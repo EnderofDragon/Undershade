@@ -62,6 +62,33 @@ test('dragging while setting the base orbits, a miss does nothing, and Esc cance
   expect(await stand(page, corners)).toEqual(before);
 });
 
+test('the rotation step can be read against its background', async ({ page }) => {
+  await open(page, box());
+  const png = (await page.locator('#step').screenshot()).toString('base64');
+  const reader = await page.context().newPage();
+  const { dark, bright } = await reader.evaluate(async (data) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${data}`;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    Object.assign(canvas, { width: image.width, height: image.height });
+    const g = canvas.getContext('2d')!;
+    g.drawImage(image, 0, 0);
+    // The left part, inside the border, holds only the text and its background.
+    const [w, h] = [Math.floor(image.width * 0.55), image.height];
+    const d = g.getImageData(6, 6, w - 6, h - 12).data;
+    let [dark, bright] = [0, 0];
+    for (let i = 0; i < d.length; i += 4) {
+      if (d[i] < 60) dark++;
+      if (d[i] > 200) bright++;
+    }
+    return { dark: dark / (d.length / 4), bright: bright / (d.length / 4) };
+  }, png);
+  await reader.close();
+  expect(dark).toBeGreaterThan(0.5);
+  expect(bright).toBeGreaterThan(0.02);
+});
+
 test('buttons tip and turn the model as seen from its front', async ({ page }) => {
   await open(page, box(20, 20, 20).map((v) => v - 10));
   // Where the top and front of the model end up. The viewer stands at -Y, with +X on the right.
